@@ -252,7 +252,7 @@ export default function App() {
   const [sortMode, setSortMode] = useState("relevance");
   const [filters, setFilters] = useState({
     // FIX 3: countries is now an array (multi-select)
-    countries: ["ALL"],
+    countries: ["GB"],
     adCategory: "",
     startDate: "",
     endDate: "",
