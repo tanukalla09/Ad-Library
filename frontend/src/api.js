@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = "https://ad-library.onrender.com";
 
 export const searchAds = async (query, filters, after = null) => {
   const params = {
