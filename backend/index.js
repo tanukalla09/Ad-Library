@@ -24,7 +24,7 @@ app.get('/api/search-ads', async (req, res) => {
   try {
     const params = {
       search_terms: query,
-      ad_reached_countries: country,   // plain string always — "IN" or "IN,US,GB"
+      ad_reached_countries: country === 'ALL' ? ['ALL'] : country.split(','),   // plain string always — "IN" or "IN,US,GB"
       ad_active_status: 'ALL',
       access_token: process.env.FB_ACCESS_TOKEN,
       fields: 'id,ad_creation_time,ad_creative_bodies,ad_creative_link_titles,ad_snapshot_url,page_name,publisher_platforms,ad_delivery_stop_time',
