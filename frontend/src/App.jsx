@@ -15,6 +15,7 @@ const PLATFORM_ICONS = {
 };
 
 const COUNTRIES = [
+  { code: "ALL", name: "All Countries" },
   { code: "IN", name: "India" },
   { code: "US", name: "United States" },
   { code: "GB", name: "United Kingdom" },
@@ -251,7 +252,7 @@ export default function App() {
   const [sortMode, setSortMode] = useState("relevance");
   const [filters, setFilters] = useState({
     // FIX 3: countries is now an array (multi-select)
-    countries: ["IN"],
+    countries: ["ALL"],
     adCategory: "",
     startDate: "",
     endDate: "",

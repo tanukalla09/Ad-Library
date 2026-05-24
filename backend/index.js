@@ -12,7 +12,7 @@ app.use(express.json());
 app.get('/api/search-ads', async (req, res) => {
   const {
     query,
-    country = 'IN',
+    country = 'ALL',
     platform,
     startDate,
     endDate,
