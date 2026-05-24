@@ -295,11 +295,10 @@ export default function App() {
       };
       const data = await searchAds(query, filtersForApi);
       const raw = data.data || [];
-      const relevant = raw.filter((ad) => isRelevant(ad, query));
-setAds(relevant);
-      setCursor(data.paging?.cursors?.after || null);
-      if (relevant.length === 0)
-        setError("No relevant ads found. Try a different keyword or country.");
+      setAds(raw);
+setCursor(data.paging?.cursors?.after || null);
+if (raw.length === 0)
+  setError("No ads found. Try a different keyword or country.");
     } catch {
       setError("Failed to fetch ads. Please check your connection and try again.");
     }
@@ -317,9 +316,7 @@ setAds(relevant);
       };
       const data = await searchAds(currentQuery, filtersForApi, cursor);
       const raw = data.data || [];
-      const more = raw.filter((ad) => isRelevant(ad, currentQuery));
-      // Merge new batch into existing grouped ads
-      setAds((prev) => [...prev, ...more]);
+      setAds((prev) => [...prev, ...raw]);
       setCursor(data.paging?.cursors?.after || null);
       setLoadMoreCount((c) => c + 1);
     } catch {
